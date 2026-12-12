@@ -17,7 +17,8 @@ export interface CompressOptions {
   /**
    * Maximum target file size in MB.
    * If specified, the compression engine executes an adaptive feedback loop
-   * to guarantee the output file size is under this threshold without losing undue quality.
+   * (up to 4 passes, lowering quality and then dimensions) to get the output under this
+   * threshold. Very large or detailed images can still end up above it.
    */
   targetSizeMB?: number;
 

@@ -193,7 +193,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-lg font-bold text-white mb-2">Adaptive Target Size Loop</h3>
               <p className="text-sm text-gray-400 leading-relaxed">
-                Pass <code className="text-indigo-300 font-mono text-xs">targetSizeMB: 0.5</code> and let Compressly automatically optimize quality and bounds to guarantee the output size.
+                Pass <code className="text-indigo-300 font-mono text-xs">targetSizeMB: 0.5</code> and let Compressly lower quality, then dimensions, in up to 4 passes to get under your target.
               </p>
             </div>
 

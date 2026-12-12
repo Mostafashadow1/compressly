@@ -7,7 +7,7 @@ Compressly compresses and resizes images in the browser before upload: max width
 ## Use `compressly` when
 - Users upload photos (avatars, listings, documents, chat images) and you want smaller files before they hit your server or storage.
 - Uploads fail with 'file too large' or are slow on mobile networks.
-- You need a hard size limit, e.g. every image under 500 KB (`targetSizeMB: 0.5`).
+- You want every upload close to a size budget, e.g. aim for 500 KB per image (`targetSizeMB: 0.5`, up to 4 passes).
 - You need to compress many files at once without freezing the UI.
 
 ## Do not use it for

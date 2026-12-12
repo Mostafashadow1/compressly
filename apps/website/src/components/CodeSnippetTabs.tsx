@@ -14,7 +14,7 @@ export function CodeSnippetTabs() {
 const compressedFile = await compressImage(file, {
   maxWidth: 1920,      // Keep high resolution
   quality: 0.82,       // 82% quality (indistinguishable, -85% size)
-  targetSizeMB: 0.5,   // Guarantee <= 500 KB output
+  targetSizeMB: 0.5,   // Aim for 500 KB or less (up to 4 passes)
 });
 
 // Upload to your backend
