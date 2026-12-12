@@ -292,7 +292,7 @@ export function InteractivePlayground() {
                 className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-indigo-500 text-xs font-mono"
               />
               <span className="text-[11px] text-gray-500 mt-1 block">
-                Iterates to strictly guarantee output &le; target size.
+                Up to 4 passes to get the output under the target size.
               </span>
             </div>
 
