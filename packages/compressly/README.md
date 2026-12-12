@@ -23,7 +23,7 @@ Compressly eliminates annoying _"Image size too large"_ upload errors. It enable
 
 - Users upload photos (avatars, listings, documents, chat images) and you want smaller files before they hit your server or storage.
 - Uploads fail with 'file too large' or are slow on mobile networks.
-- You need a hard size limit, e.g. every image under 500 KB (`targetSizeMB: 0.5`).
+- You want every upload close to a size budget, e.g. aim for 500 KB per image (`targetSizeMB: 0.5`).
 - You need to compress many files at once without freezing the UI.
 
 **Not for:** Server-side or build-time image optimization (use sharp, next/image, or your CDN). Lossless archival quality or RAW/HEIC editing.
@@ -36,7 +36,7 @@ Compressly eliminates annoying _"Image size too large"_ upload errors. It enable
 
 - 🪶 **Ultra-Lightweight (< 3 KB):** Zero external dependencies. 95% smaller bundle footprint than legacy libraries (~52 KB).
 - 🧵 **Off-Thread Web Worker:** Runs compression inside a Web Worker via `OffscreenCanvas` when supported. Butter-smooth 60 FPS UI on low-end devices.
-- 🎯 **Adaptive Target Size Loop:** Set `targetSizeMB: 0.5` and Compressly automatically iterates to ensure output stays under your exact limit.
+- 🎯 **Adaptive Target Size Loop:** Set `targetSizeMB: 0.5` and Compressly makes up to 4 passes, lowering quality and then dimensions, to get the output under your target. Very large or detailed images can still end up above it, so check the file size before you upload.
 - 📦 **Concurrent Batch Mode:** Upload 50 images at once with built-in concurrency pooling (`compressImages`).
 - 🔄 **Auto EXIF Orientation:** Corrects vertical iPhone / Android photos automatically using native browser APIs.
 - ⏭️ **Smart Pass-Through:** Small images under `maxSizeMB` bypass compression automatically to save battery and time.
@@ -91,7 +91,7 @@ const onFileSelected = async (file: File) => {
   const optimizedFile = await compressImage(file, {
     maxWidth: 1920, // Max width in pixels (aspect ratio preserved)
     quality: 0.82, // 82% quality (indistinguishable, -85% file size)
-    targetSizeMB: 0.5, // Guarantee output is <= 500 KB
+    targetSizeMB: 0.5, // Aim for 500 KB or less (up to 4 passes)
     onProgress: (percent, phase) => {
       console.log(`Progress: ${percent}% (${phase})`);
     },
