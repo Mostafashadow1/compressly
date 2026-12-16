@@ -3,7 +3,7 @@ import { Toaster } from "sonner";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://compress-ly.vercel.app/";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://compressly.shadow-coding.com/";
 
 export const viewport: Viewport = {
   themeColor: "#080c15",

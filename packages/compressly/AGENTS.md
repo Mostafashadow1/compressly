@@ -77,4 +77,4 @@ export function AvatarInput({ onReady }: { onReady: (f: File) => void }) {
 - Helpers: `calculateDimensions`, `loadImageWithExif`, `isWorkerSupported`.
 - `compressly/react`: `useImageCompressor(options)`.
 
-Full docs: https://compress-ly.vercel.app/
+Full docs: https://compressly.shadow-coding.com/

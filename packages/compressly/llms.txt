@@ -78,7 +78,7 @@ export function AvatarInput({ onReady }: { onReady: (f: File) => void }) {
 - `compressly/react`: `useImageCompressor(options)`.
 
 ## Links
-- [Website](https://compress-ly.vercel.app/)
+- [Website](https://compressly.shadow-coding.com/)
 - [README](https://github.com/Mostafashadow1/compressly#readme)
 - [npm](https://www.npmjs.com/package/compressly)
 - [Issues](https://github.com/Mostafashadow1/compressly/issues)
